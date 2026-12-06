@@ -1,0 +1,34 @@
+References,Qty,Value,Description,Manufacturer,MPN (Mouser / DigiKey)
+"C1,C2,C3,C4,C5,C6,C8,C9,C10,C11,C18",11,100n,"X7R ceramic, 5 mm lead spacing, decoupling (C18: auto-reset)",Vishay,K104K15X7RF5TH5
+"C7,C12,C13,C19",4,100n,"X7R ceramic, 2.5 mm lead spacing, decoupling",Vishay,K104K15X7RF5TL2
+C14,1,22u/35V,"input bulk, electrolytic 5 mm",Panasonic,EEU-FC1V220
+C15,1,22u/16V,"output bulk, electrolytic 5 mm, 16 V or more (the 35 V part of C14 is used)",Panasonic,EEU-FC1V220
+C20,1,470p,glitch filter on the WR input of U8 (required),Vishay,K471K15X7RF5TL2
+D1,1,1N4148,/RESET clamp to +5 V,onsemi,1N4148
+J2,1,FTDI,"serial / bootloader: GND CTS VCC TXO RXI DTR (right-angle socket, opening at the top edge)",Samtec,SSW-106-02-S-S-RA
+J3,1,ISP,AVR ISP,Samtec,TSW-103-07-G-D
+JP1,1,XRDY|PRDY,"RDY line select: 1-2 = XRDY (pin 3), 2-3 = PRDY (pin 72)",Sullins,PREC003SAAN-RC
+JP2,1,FTDI 5V,link: power the card from the FTDI adapter,Sullins,PREC002SAAN-RC
+LED1,1,WP7113GD,LOADED (green),Kingbright,WP7113GD
+LED2,1,WP7113ID,HOLD (red),Kingbright,WP7113ID
+PS1,1,TSR 1-2450,+8 V -> +5 V 1 A switching regulator,Traco Power,TSR 1-2450
+Q1,1,2N3904,RDY open-collector driver (E-B-C),onsemi,2N3904TA
+"R1,R3,R4,R5,R6,R8,R11",7,10k,"metal film resistor 1/4 W 1 %, 0.4 in",YAGEO,MFR-25FBF52-10K
+"R2,R9,R10,R12,R13,R14",6,1k,"metal film resistor 1/4 W 1 %, 0.4 in",YAGEO,MFR-25FBF52-1K
+R7,1,4k7,Q1 base,YAGEO,MFR-25FBF52-4K7
+SW1,1,1825910-6,RELOAD: reload the program image,TE Connectivity,1825910-6
+U1,1,ATmega1284(P),"loader MCU (DIP-40 socket); the first card has the 1284-PU, the ATmega1284P-PU also fits (untested)",Microchip,ATMEGA1284-PU
+"U2,U3",2,AS6C62256,"SRAM 32K x 8, 55 ns, banks 0 / 1",Alliance Memory,AS6C62256-55PCN
+"U4,U5,U6",3,74HCT244,"octal buffer: address (U4, U5), data-out (U6)",Texas Instruments,SN74HCT244N
+U7,1,74LS244,data-in driver ID0-7 -> DI0-7 (24 mA: the Sol terminates DIO with 330R/680R),Texas Instruments,SN74LS244N
+U8,1,74HCT20,read / write strobe decode,Texas Instruments,CD74HCT20E
+U9,1,74HCT00,"address decode, DO enable, strobe-gate latch",Texas Instruments,SN74HCT00N
+U10,1,74AHCT04,"inverters; use AHCT, the type the card was tested with (74LS04 and 74HC14 were tried and do not work)",Texas Instruments,SN74AHCT04N
+U11,1,74AHCT08,"PHANTOM gating, strobe merge (AHCT, the type the card was tested with)",Texas Instruments,SN74AHCT08N
+U12,1,AT28C64B,program EEPROM (DIP-28 socket),Microchip,AT28C64B-15PU
+X1,1,MXO45 16MHz,"16 MHz 5 V HCMOS/TTL oscillator, full-size DIP-14 can (some distributors list it as MXO45-3C-16M000000)",CTS,MXO45-3C-16M0000
+XU1,1,,DIP-40 socket 600 mil (turned pin),Mill-Max,110-43-640-41-001000
+"XU2,XU3,XU12",3,,DIP-28 socket 600 mil (turned pin),Mill-Max,110-43-628-41-001000
+XU4-XU7,4,,"DIP-20 socket 300 mil (turned pin), optional",Mill-Max,110-43-320-41-001000
+XU8-XU11,4,,"DIP-14 socket 300 mil (turned pin), optional",Mill-Max,110-43-314-41-001000
+"JP1,JP2",2,,jumper shunt 2.54 mm,Sullins,QPC02SXGN-RC

@@ -1,0 +1,161 @@
+Sol-20 Program Card rev B - verification report (2026-12-06)
+
+Rev A was fabricated (JLCPCB, ordered 2026-11-25) and tested in a Sol-20 on 2026-12-05/06.
+Rev B has NOT been fabricated.  Everything below about rev B is computed from its files.
+
+== Hardware test of rev A (2026-12-05/06)
+Boards fit the Sol-20 backplane socket and card guides.  Bootloader burned with an Arduino Uno as ISP (MightyCore
+  2.1.3, Optiboot, ATmega1284-PU), sketch uploaded over J2 (3372 bytes), EEPROM programmed on an external
+  programmer; serial report "TARGET at 0x0, 3650 bytes loaded and verified".
+In the Sol the card at first corrupted its RAM: a cell read correctly twice, then read FF from then on.  Observed:
+  bursts of about 1 V on the idle-low WR line at U8 pin 12, taken for write strobes.  Cure: 480 pF from U8 pin 12
+  to U8 pin 7.  With it: bursts about +/-0.5 V at the pin (scope ground on U8 pin 7), TARGET ran unattended in its
+  automatic mode without a fault, RELOAD works.  A 74LS04 and a 74HC14 in U10 both made the card fail.
+  The source of the bursts (crosstalk, or ground shift between U10 and U8) was not determined.
+Not tested: other S-100 machines, other cards in the backplane, the PRDY jumper position, JP2 (power from the
+  FTDI adapter), the Sol's faster clock options, the ATmega1284P, MightyCore 3.x, 27Cxxx EPROMs in U12,
+  tools/memtest.ent on real hardware.
+
+== Rev B against the fabricated rev A Gerbers (both rasterised at 0.05 mm, layer by layer)
+F_Cu removed 0.00 mm2 added 13372.1 mm2
+B_Cu removed 0.00 mm2 added 13936.0 mm2
+F_Mask removed 0.00 mm2 added 5.1 mm2
+   added in boxes: [(236.9, 40.7, 243.2, 44.5)]
+B_Mask removed 0.00 mm2 added 5.1 mm2
+   added in boxes: [(236.9, 40.7, 243.2, 44.5)]
+F_Silkscreen removed 4.23 mm2 added 14.7 mm2
+   removed in boxes (x0,y0,x1,y1): [(16.2, 29.5, 35.8, 33.6)]
+   added in boxes: [(234.5, 42.6, 245.6, 47.5), (236.8, 40.2, 243.3, 42.6), (16.5, 29.5, 35.4, 33.6)]
+B_Silkscreen removed 10.31 mm2 added 10.6 mm2
+   removed in boxes (x0,y0,x1,y1): [(134.4, 122.6, 185.6, 126.3)]
+   added in boxes: [(134.6, 122.6, 185.4, 126.3)]
+Edge_Cuts removed 0.00 mm2 added 0.0 mm2
+PTH: revA 695 revB 870 removed []
+   added 175 of which stitching 173 others [(238.76, 42.545, 0.9), (241.3, 42.545, 0.9)]
+NPTH identical: True
+Reading: no copper removed on either layer and no plated hole removed or moved: rev B is rev A plus C20 (two pads,
+  one ground track), the ground pour and 173 stitching vias.  Mask gained only C20's two pads; silkscreen changed
+  only at the two REV legends and gained C20's outline and legend; outline and non-plated holes are identical.
+
+== Ground pour, measured on the rev B Gerbers at 0.025 mm (pour = the strokes drawn with the 0.6 mm aperture)
+top pour strokes 11436 min gap to other-net copper 0.525 mm, to any pad 0.625 mm
+bot pour strokes 10325 min gap to other-net copper 0.525 mm, to any pad 0.625 mm
+top: pour is 3.575 / 3.575 mm from the left / right edge, 2.025 mm from the top edge, 1.150 mm above the finger pads
+bot: pour is 3.575 / 3.575 mm from the left / right edge, 2.025 mm from the top edge, 1.150 mm above the finger pads
+stitching vias: 173, lowest at y = 3.81 mm (finger pads end at y = -2.575)
+C20 ground return: 0.65 mm track, its copper 3.522 mm from the right-hand board edge
+
+== Gerber connectivity / clearance check (check.py)
+[S] layers rasterised at 0.025 mm: 10241x5592; min clearance 0.200 mm; 870 holes; 0 problems
+
+== JLCPCB 2-layer DRC (drc.py)
+[S] JLCPCB 2-layer DRC on s100-program-card (10241x5592 px at 0.025 mm)
+  ok   F_Cu min line aperture                    0.450 mm   (limit 0.127)
+  ok   F_Cu copper thinner than 0.127 (area)     0.000 mm   (limit 0.0)
+  ok   B_Cu min line aperture                    0.450 mm   (limit 0.127)
+  ok   B_Cu copper thinner than 0.127 (area)     0.000 mm   (limit 0.0)
+  ok   copper clearance between nets             0.200 mm   (limit 0.127)
+  ok   hole edge to other-net copper             0.555 mm   (limit 0.254)
+  ok   smallest drill                            0.800 mm   (limit 0.3)
+  ok   annular ring (all holes, both layers)     0.325 mm   (limit 0.13)
+  ok   via outer diameter                        1.450 mm   (limit 0.5)
+  ok   hole to hole (edge to edge)               0.946 mm   (limit 0.5)
+  ok   hole edge to board edge                   1.350 mm   (limit 0.5)
+  ok   NPTH hole edge to board edge              3.500 mm   (limit 0.3)
+  ok   F_Cu copper to board edge                 0.375 mm   (limit 0.3)
+  ok   F_Cu copper outside outline (px)          0.000 mm   (limit 0.0)
+  ok   B_Cu copper to board edge                 0.375 mm   (limit 0.3)
+  ok   B_Cu copper outside outline (px)          0.000 mm   (limit 0.0)
+  ok   F_Mask mask bridges < 0.20 mm (count)     0.000 mm   (limit 0.0)
+  ok   B_Mask mask bridges < 0.20 mm (count)     0.000 mm   (limit 0.0)
+  ok   F_Silkscreen min line aperture            0.160 mm   (limit 0.153)
+  ok   F_Silkscreen features thinner than 0.153 (area)    0.000 mm   (limit 0.0)
+  ok   F_Silkscreen over mask openings (area)    0.000 mm   (limit 0.0)
+  ok   F_Silkscreen to board edge                0.325 mm   (limit 0.3)
+  ok   F_Silkscreen outside outline (px)         0.000 mm   (limit 0.0)
+  ok   B_Silkscreen min line aperture            0.160 mm   (limit 0.153)
+  ok   B_Silkscreen features thinner than 0.153 (area)    0.000 mm   (limit 0.0)
+  ok   B_Silkscreen over mask openings (area)    0.000 mm   (limit 0.0)
+  ok   B_Silkscreen to board edge                1.800 mm   (limit 0.3)
+  ok   B_Silkscreen outside outline (px)         0.000 mm   (limit 0.0)
+[S] DRC RESULT: PASS
+
+== Logic simulation (simulate.py, zero-delay: no timing, no analogue behaviour; it did not predict the WR fault)
+logic simulation: 32/32 checks passed
+  ok   bus write/read 0000
+  ok   bus write/read 0001
+  ok   bus write/read 0E41
+  ok   bus write/read 3FFF
+  ok   bus write/read 4000
+  ok   bus write/read 7FFF
+  ok   bus write/read 8000
+  ok   bus write/read 9ABC
+  ok   bus write/read BFFF
+  ok   bank mapping U2 0000-7FFF, U3 8000-BFFF
+  ok   no response at C000 (Sol ROM / RAM / VDM area)
+  ok   write to C000 ignored
+  ok   no response at C800 (Sol ROM / RAM / VDM area)
+  ok   write to C800 ignored
+  ok   no response at CC00 (Sol ROM / RAM / VDM area)
+  ok   write to CC00 ignored
+  ok   no response at E060 (Sol ROM / RAM / VDM area)
+  ok   write to E060 ignored
+  ok   no response at FFFF (Sol ROM / RAM / VDM area)
+  ok   write to FFFF ignored
+  ok   no response while PHANTOM* is low (Sol power-on jump)
+  ok   OUT FE (sOUT) does not write memory
+  ok   IN cycle (no sMEMR) not answered
+  ok   BUSMODE low: card does not drive DI even during a read cycle
+  ok   BUSMODE low: address buffers off, IA15 held low by R5
+  ok   MCU reads the EEPROM header through /ECS
+  ok   MCU copied 3650 bytes EEPROM -> SRAM bank 0
+  ok   MCU reads SRAM back through /MOE
+  ok   8080 reads JMP 0E18 at 0000 after the copy
+  ok   last byte (PCHL at 0E41) readable
+  ok   HOLD -> R7 -> Q1 base
+  ok   300 random writes, 150 read back
+
+== Independent adversarial review of rev B (2026-12-06, three reviewers working from the published files)
+PCB (own Gerber/Excellon parser and rasteriser, not the project's): syntax valid, only construct new against
+  rev A is one more round aperture used for line draws; every net in one piece, no shorts, nothing floating, pour
+  on GND only; C20 pad 1 with U8 pin 12 and U10 pin 2, pad 2 with U8 pin 7; KiCad file matches the Gerbers.
+  Found and corrected: the C20 ground track came within 3.09 mm of the right-hand edge (now 3.52); the pour's
+  edge keep-outs were up to 0.13 mm short of the stated values (now met, and asserted in pour.py); one 9 cm2
+  piece of pour hung on a single stitching via (pieces now need existing ground copper or two vias); one
+  stitching via lay under SW1 and 25 lay just above the finger area (now excluded).
+Electrical: a first version of rev B exchanged four solder-side lanes to take WR away from IA14.  The review
+  showed that this put WR within 2.54 mm of the read-strobe line nOEB, whose edges fall at the end of every card
+  read, and that on a board without a ground plane the change in coupling is small and of unknown sign.  The lane
+  exchange was withdrawn: rev B keeps rev A's routing.  Checked and found sound: netlist against the circuit
+  description, strobe-gate latch, hand-over order and all firmware timing against the SRAM and EEPROM datasheets,
+  bus break-before-make on ID, write timing with C20 at 2.045 MHz (worst-case margin about 35 ns, typical about
+  100 ns; could go negative with the Sol's faster clock options), tools/memtest.ent by full disassembly.
+  Corrected: ent2bin.py silently dropped single-digit bytes and took stray text as data (now strict).
+Documentation: no wrong pin number, polarity or orientation found.  Corrected: a non-existent part number for
+  C15, MightyCore version (2.1.3 was used; 3.x has a different bootloader), step order, untested options marked
+  as such, the F-G jumper explanation, JP2 and Serial Monitor warnings, safety notes.
+
+== Checks against outside sources (2026-11-24/25, rev A; unchanged by rev B except where noted)
+Card outline: a Processor Technology 32KRA-1 from a Sol-20, laid on the 1:1 print, matches the tab and all 50 contacts.
+  By ruler it is 130-130.5 mm from finger root to top edge, 138 mm overall, 254-254.5 mm long; the card is now
+  130.2 / 137.8 / 254.0 mm (5.125 in body, the IEEE-696 height) and the fingers are 1.7 mm wide, the four end contacts widened to 0.35 mm from the tab edge.
+Footprints: every footprint type (27) compared pad by pad with the KiCad standard library: positions and
+  pin numbering match, rotation only, no mirroring; drills equal or larger.  All ICs number counter-clockwise
+  seen from the component side; fingers 1-50 on the component side, 51-100 on the solder side.
+Manufacturer drawings read directly: Traco TSR 1 (pin row 2.0 mm behind the front face), Samtec SSW -S-RA
+  (tail row 1.52 mm behind the 8.51 mm housing), TE 1825910 (6.5 x 4.5 mm, linked pairs 6.5 mm apart),
+  CTS MXO45 (15.24 x 7.62 mm pin field, pin 1 open or high = enabled).
+IC pinouts: every pin of U1-U12 compared with the KiCad symbol library pin tables (ATmega1284P, 62256,
+  28C256, 74xx244/00/04/08/20); all 32 buffer channels are bit-aligned.
+Sol-PC drawings X-14, X-15, X-16 (Rev H): all S-100 pin numbers used by the card; DI and DO tied on the
+  Sol-PC; READY = PRDY AND XRDY (U48 into J and /K of U63); PRDY driven by the Sol itself (U71);
+  PHANTOM* driven push-pull through jumper F-G for the first four fetches; each DIO line loaded with
+  330R to +5 V and 680R to ground (hence U7 = 74LS244).  SOLOS disassembly: no access below C000 at reset.
+Firmware: compiled for atmega1284p and atmega1284 with clang 18 (AVR target) against avr-libc headers and
+  the MightyCore 3.1.0 core, -Wall -Wextra, no warnings; every external symbol exists in the core.
+  Since then built by the Arduino IDE with MightyCore 2.1.3 (3372 bytes), uploaded to an ATmega1284-PU and
+  run on the rev A card.
+Capacitor part numbers (2026-12-06, both revisions): Vishay K-series ordering code read from the datasheet
+  (15th character: 2 = 2.5 mm, 5 = 5.0 mm lead spacing).  The BOM had the two 100 nF types exchanged; now
+  K104K15X7RF5TH5 on the 5.08 mm footprints, K104K15X7RF5TL2 on the 2.54 mm ones, K471K15X7RF5TL2 for C20.
+  C15: EEU-FC1C220 does not exist as a radial part; EEU-FC1V220 (as C14) is listed instead.
