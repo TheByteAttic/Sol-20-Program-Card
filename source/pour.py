@@ -10,8 +10,8 @@ The routing is not touched.  The pour is added around it and is deliberately tim
     where it flows over the existing GND tracks and vias, and through the stitching vias;
   * no pour feature is narrower than 1 mm; it stays 2 mm from the top and bottom edges, 3.5 mm from the
     side edges (the card-guide strips), 1 mm above the gold fingers, and out from under the DC-DC converter (both sides) and the oscillator can (component side);
-  * a piece of pour is kept only if it lies on existing ground copper or at least two stitching vias tie it
-    to pieces that are kept;
+  * a piece of pour is kept only if it lies on a ground track or via, or at least two stitching vias tie it
+    to pieces that are kept (C20's own ground track counts: two small pieces beside U8 hang on it);
   * stitching vias are ordinary vias (1.5 mm pad, 0.8 mm drill, tented), on the 1.27 mm grid, at least 1 mm
     from the copper of any other net, clear of all silkscreen, not under any part except the DIP ICs, and not
     below y = 3 mm (the finger area), like every other via on the board;
@@ -183,7 +183,7 @@ def main(fn='layout_S.json'):
             chosen.append(p); pairs[(p[3], p[4])] = pairs.get((p[3], p[4]), 0) + 1
 
     # ---- keep only pour that is tied to ground
-    # A piece is kept if it lies on existing GND copper, or if at least two stitching vias tie it to kept pieces.
+    # A piece is kept if it lies on a GND track or via, or if at least two stitching vias tie it to kept pieces.
     seed = {(L, k) for L in ('top', 'bot') for k in seeded[L]}
     alive = {(L, int(k)) for L in ('top', 'bot') for k in np.unique(lab[L]) if k > 0}
     while True:

@@ -26,8 +26,8 @@ JLCPCB settings: 2 layers, FR-4, 1.6 mm, 1 oz, ENIG, gold fingers, 45° finger c
 
 ![Rev B solder side](images/render-bottom.png)
 
-The lighter green is copper under the solder mask: tracks and the ground pour. The black dots in the
-pour are the stitching vias.
+The lighter green is copper under the solder mask: tracks and the ground pour. Most of the black dots
+in the pour are stitching vias; the others are the vias of the routing.
 
 ## Tracks only
 

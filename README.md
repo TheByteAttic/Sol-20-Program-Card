@@ -20,15 +20,15 @@ Through-hole parts only, two layers, made to look at home in a 1976 machine. The
 first card, a rev A board. The blue shunt in them is parked on one pin of JP2: JP2 is open.
 
 Copyright (C) 2026 by The Byte Attic B.V. Released under the MIT licence: see `LICENSE`. It covers
-everything in this repository, hardware files included; the copyright notice printed on the board and
-the drawings stays as it is.
+everything in this repository, hardware files included. The words "All rights reserved" in the board's
+silkscreen predate that decision and do not limit the licence.
 
 ## Status: read this first
 
 | Revision | What it is | Proven? |
 |----------|-----------|---------|
 | **A (outdated)** | The board in the photos. Superseded by rev B and kept only as the record of what was built. | **Built and tested** in a Sol-20 in December 2026: it loads and runs TARGET, RELOAD works, and the game ran unattended in its automatic mode without a fault. It only works with one extra part soldered on by hand: **C20, 470 pF, between U8 pin 12 and U8 pin 7** on the solder side. Without it the card corrupts its own RAM. |
-| **B** | Rev A with a footprint for C20 and with ground pours on both sides, stitched together with 173 vias. Every rev A track, pad and hole is unchanged. | **Not manufactured, not tested.** It passes the same automatic checks rev A passed, and a layer-by-layer comparison with the fabricated rev A files shows that copper and holes were only added (see [Rev A to rev B](#rev-a-to-rev-b)). |
+| **B** | Rev A with a footprint for C20 and with ground pours on both sides, stitched together with 173 vias. No rev A copper or hole was removed or moved. | **Not manufactured, not tested.** It passes the same automatic checks rev A passed, its Gerbers load correctly in JLCPCB's online viewer, and a layer-by-layer comparison with the fabricated rev A files shows that copper and holes were only added (see [Rev A to rev B](#rev-a-to-rev-b)). |
 
 **Order rev B.** The rev A Gerbers are outdated: they are in the repository only because rev A is the
 board that was actually built and tested, and whoever orders them must add C20 by hand. The circuit,
@@ -107,8 +107,8 @@ holes are the 3.2 mm card-ejector holes.
   needs.
 * **J2** is a Samtec SSW-106-02-S-S-RA, a right-angle *socket*.
 * **X1** is a 16 MHz 5 V HCMOS/TTL oscillator in the full-size 14-pin DIP can, not a crystal. Any
-  such oscillator with pin 7 = ground, pin 8 = output, pin 14 = +5 V fits; pin 1 is tied to +5 V on
-  the board.
+  such oscillator with pin 7 = ground, pin 8 = output, pin 14 = +5 V fits, provided its pin 1 is
+  either unconnected or an active-high enable: the board ties pin 1 to +5 V.
 * Use sockets for U1, U2, U3 and U12. Sockets for U4-U11 are optional.
 
 ### 4. Solder
@@ -176,7 +176,7 @@ the external clock first and then needs that clock.
 **a. Turn the Uno into a programmer.** Connect only the Uno to the PC. In the Arduino IDE choose
 *Tools > Board > Arduino Uno* and its port, open *File > Examples > 11.ArduinoISP > ArduinoISP*, and
 click Upload. This step is easy to miss: without it the burn fails with `programmer is not
-responding`.
+responding`. Then unplug the Uno from the PC.
 
 **b. Install MightyCore 2.1.3.** In *Preferences > Additional boards manager URLs* add
 `https://mcudude.github.io/MightyCore/package_MCUdude_MightyCore_index.json`. In *Tools > Board >
@@ -184,7 +184,7 @@ Boards Manager* find **MightyCore** and pick **version 2.1.3** from its version 
 version the first card was programmed with. Version 3 and later replace the Optiboot bootloader with
 Urboot; the firmware compiles against 3.1.0, but burning and uploading with it were not tried.
 
-**c. Wire the Uno to J3.** J3 is at the top edge, right of J2. Its pin 1 is the square pad, bottom
+**c. Wire the Uno to J3**, with the Uno unplugged and the card unpowered. J3 is at the top edge, right of J2. Its pin 1 is the square pad, bottom
 left; the odd pins are the bottom row.
 
 | J3 pin | Signal | Uno pin |
@@ -257,9 +257,9 @@ whenever an adapter is connected to a card that has its own power.
 1. Power off. Take out, or disable, every other memory card that answers anywhere in 0000-BFFF: two
    cards on the same address fight on the data bus.
 2. Check that the Sol-PC has its **F-G jumper**, which puts PHANTOM* on bus pin 67. The card needs
-   it: without it the card answers at address 0000 during the Sol's power-on jump and the Sol does
-   not start. On the Sol-PC drawings the Sol's own ROM decoder is fed from the same jumper, so a Sol
-   that boots SOLOS should have it.
+   it: without it the card answers at address 0000 during the Sol's power-on jump. The jumper is a
+   wire link in the boxed area labelled **PHTM**, beside U64 at the end of the keyboard connector J3.
+   Fitting it is step 33 of the Sol-PC assembly procedure, so a Sol built to the manual has it.
 3. Slide the card into a backplane slot, component side up. The offset finger tab only enters the
    socket one way.
 4. Power on. LED1 lights within a second.
@@ -352,12 +352,13 @@ On U12, pins 1, 26 and 27 are pulled high through 1 kΩ so that a 27C128, 27C256
 * **Power.** A Traco TSR 1-2450 switching module makes +5 V from the S-100 +8 V rail (contacts 1 and
   51), so there is no linear regulator and no heatsink.
 * **C20.** The write strobe reaches U8 pin 12 as WR, a line that idles low and crosses the whole
-  board from U10, 230 mm away. In the Sol that line carried bursts of about 1 V at the clock rate,
+  board from U10 on a track about 225 mm long. In the Sol that line carried bursts of about 1 V at the clock rate,
   close enough to the 74HCT20's switching point that some were taken for write strobes: a cell that
   had only been read was overwritten with FF. C20 holds the pin to U8's own ground. With it the
   bursts measure about 0.5 V at the pin, and the fault is gone. It also delays the trailing edge of
-  the write strobe by roughly 30 ns, which the Sol's stock timing tolerates with room to spare; that
-  is why a larger value, or a faster CPU clock, is not recommended without testing.
+  the write strobe by roughly 30 ns. By calculation that leaves about 100 ns of margin with typical
+  parts and about 35 ns in the worst case at the Sol's stock 2.045 MHz, which is why a larger value,
+  or a faster CPU clock, is not recommended without testing.
 
   The source of the bursts was not pinned down. The two candidates are crosstalk from the address and
   strobe lines that run beside WR for 140 mm with no ground plane underneath, and a shift between the
@@ -377,9 +378,9 @@ copper it should have had. It has not been built, so nothing that works on rev A
    7.62 mm lattice wherever both sides have pour, and extra ones where the lattice does not fit.
    * The pour keeps at least 0.5 mm from every other net and 0.6 mm from *every* pad, ground pads
      included. No pad sits in the pour, so soldering is as on rev A.
-   * It joins ground only where it flows over the existing ground tracks, and through the stitching
-     vias. A piece of pour was kept only if it lies on existing ground copper or is held by at least
-     two vias; the rest was dropped.
+   * It joins ground only where it flows over ground tracks, and through the stitching vias. A piece
+     of pour was kept only if it lies on a ground track or is held by at least two vias; the rest was
+     dropped. Two small pieces beside U8 lie on C20's own ground track and nothing else.
    * It stays 3.5 mm from the side edges (card guides), 2 mm from the top edge, 1 mm above the
      fingers, out from under PS1, and off the component side under X1.
    * Stitching vias are ordinary tented vias, clear of all silkscreen, not under any part other than
@@ -389,8 +390,9 @@ copper it should have had. It has not been built, so nothing that works on rev A
 
 Compared layer by layer with the rev A Gerbers: no copper was removed anywhere and no plated hole was
 removed or moved; the board outline, the non-plated holes and the solder-mask openings other than
-C20's two pads are identical; the silkscreen differs only in the two REV legends and C20's outline
-and legend.
+C20's two pads are identical; the silkscreen differs only in the two REV legend lines and C20's
+outline and legend. A rebuild from a fresh clone of this repository reproduces the Gerbers byte for
+byte.
 
 **What rev B does not do.**
 
@@ -426,9 +428,10 @@ short:
 * **Outside sources**: the S-100 and Sol signals against the Sol-PC drawings X-14 to X-16; footprints
   against the KiCad standard library and, for PS1, J2, SW1 and X1, the manufacturers' drawings; the
   card outline against a Processor Technology 32KRA-1 by ruler.
-* **Independent review**: rev B's Gerbers were re-parsed and re-measured with separately written
-  code, and the build guide and the electrical reasoning were reviewed adversarially. The report
-  lists what that review found and what was changed.
+* **Independent review**: rev B's Gerbers were re-parsed and re-measured twice with separately
+  written code, the second time on the published files, and the build guide and the electrical
+  reasoning were reviewed adversarially. The report lists what those reviews found and what was
+  changed.
 
 The simulation has no timing and no analogue behaviour. It did not predict the fault that C20 fixes;
 the oscilloscope did.

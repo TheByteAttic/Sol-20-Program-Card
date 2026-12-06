@@ -24,7 +24,8 @@ and scikit-image.
 | `layout_S.json` | the final layout, including the pour: output of the build |
 | `route.py`, `router.py`, `router2.py`, `board.py`, `preview.py`, `place_S.json`, `snap_S.json` | the autorouter that produced the first layout, and its intermediate files |
 
-**Do not run `route.py`.** A fresh autoroute gives a different board that nobody has reviewed. The
-board that was fabricated and tested is the one in `layout_S.routed.json`.
+**Do not run `route.py`.** A fresh autoroute gives a different board that nobody has reviewed.
+`layout_S.routed.json` is the routing of rev A, the board that was fabricated and tested, with C20
+added.
 
 ![Top-layer tracks](../hardware/images/tracks-top-layer.png)

@@ -135,6 +135,26 @@ Documentation: no wrong pin number, polarity or orientation found.  Corrected: a
   C15, MightyCore version (2.1.3 was used; 3.x has a different bootloader), step order, untested options marked
   as such, the F-G jumper explanation, JP2 and Serial Monitor warnings, safety notes.
 
+== Second independent round, on the published files (2026-12-06)
+PCB (a second reviewer, again with its own parser; clearances from exact geometry, connectivity at 0.025 mm):
+  no blocker.  All 102 nets one piece, no shorts, nothing floating; 173 stitching vias, none off the 1.27 mm grid,
+  none below y = 3.81, none under a part other than U1/U2/U3/U12; no copper removed against rev A, no hole removed
+  or moved.  Measured: pour to other nets 0.525 mm, to any pad 0.625 mm, to the side edges 3.575 mm, to the top
+  edge 2.025 mm, above the finger pads 1.150 mm, to the ejector holes 1.025 mm, outside PS1 0.578 mm and X1
+  0.625 mm; C20 ground track 3.523 mm from the right edge and 0.400 mm from U8 pin 8; stitching via pads at least
+  1.265 mm from other nets and 0.44 mm from silkscreen ink.
+  Left as they are (cosmetic, same net): two small pour pieces beside U8 touch nothing but C20's own ground track;
+  about 30 places where a GND teardrop comes within 0.12-0.26 mm of the pour without joining it.
+Reproducibility: source/build.sh run in a fresh clone of the published repository reproduces all nine Gerber and
+  drill files, the KiCad board, the BOM and the renders byte for byte (the PDFs differ only in their creation date).
+JLCPCB: the rev B Gerber zip loads correctly in JLCPCB's online viewer (checked by the builder of rev A).
+Documentation (second reviewer, all seven READMEs): no wrong pin number, pad shape, orientation, jumper position
+  or connector pin order.  Corrected: the order of the bootloader sub-steps, two schematic notes that ran off the
+  sheet and overlapping labels on sheet 2, wording on rev A versus rev B, the licence statement on the drawings,
+  ent2bin.py (data after the closing "/", over-long names).
+Sol-PC F-G jumper: located from the Sol Systems Manual (assembly step 33, jumper area PHTM beside U64) and seen
+  fitted on the Sol-PC used for the test.
+
 == Checks against outside sources (2026-11-24/25, rev A; unchanged by rev B except where noted)
 Card outline: a Processor Technology 32KRA-1 from a Sol-20, laid on the 1:1 print, matches the tab and all 50 contacts.
   By ruler it is 130-130.5 mm from finger root to top edge, 138 mm overall, 254-254.5 mm long; the card is now

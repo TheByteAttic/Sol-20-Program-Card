@@ -650,7 +650,7 @@ def kicad_pcb(d, fn):
         out.append(f'  (footprint "s100card:H{k+1}" (layer "F.Cu") (at {x:.4f} {K(y):.4f})')
         out.append(f'    (property "Reference" "H{k+1}" (at 0 0) (layer "F.Fab") hide (effects (font (size 0.8 0.8) (thickness 0.12))))')
         out.append(f'    (pad "" np_thru_hole circle (at 0 0) (size {dd} {dd}) (drill {dd}) (layers "*.Cu" "*.Mask")))')
-    out.append('  (gr_text "Copyright (C) 2026 by The Byte Attic B.V. All rights reserved." (at 127 10) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))')
+    out.append('  (gr_text "Copyright (C) 2026 by The Byte Attic B.V. Released under the MIT licence." (at 127 10) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))')
     out.append(')')
     open(fn, 'w').write('\n'.join(out))
 

@@ -17,8 +17,10 @@
     python3 ent2bin.py targ.ent targ_27c256.bin --size 32768
 
 The listing is one `EN aaaa` line followed by `aaaa: bb bb ...` lines, the last one ending in `/`.
-The tool refuses anything it does not understand, so a stray character cannot silently add or drop a
-byte. The program may be up to 8176 bytes long and must lie inside 0000-7FFF.
+On a data line the tool refuses anything that is not a hex byte, so a stray character cannot silently
+add or drop a byte; whatever follows the `/` on that last line is ignored, and a data line after it
+is an error. The program may be up to 8176 bytes long and must lie inside 0000-7FFF, and the name is
+at most 6 characters.
 
 Image layout (8 KB block):
 

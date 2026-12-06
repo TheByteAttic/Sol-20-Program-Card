@@ -108,7 +108,7 @@ part('U4', dip(20, 7.62), 126.365, YA, (25.4, 5.2), '74HCT244', 'address buffer 
 part('U5', dip(20, 7.62), 156.845, YA, (25.4, 5.2), '74HCT244', 'address buffer A -> IA (8 bits, see netlist)', mpn='SN74HCT244N')
 part('U6', dip(20, 7.62), 187.325, YA, (25.4, 5.2), '74HCT244', 'data-out buffer DO0-7 -> ID0-7', mpn='SN74HCT244N')
 # U7 is LS, not HCT: the Sol-PC ties every DIO line to +5 V through 330R and to ground through 680R (sense-switch
-# network R64-R79, drawing X-16), so a low needs about 14 mA per line and 110 mA for a 00 byte.  LS244 sinks 24 mA.
+# network R64-R79, drawing X-16), so a low needs about 13 mA per line and 104 mA for a 00 byte.  LS244 sinks 24 mA.
 part('U7', dip(20, 7.62), 217.805, YA, (25.4, 5.2), '74LS244', 'data-in driver ID0-7 -> DI0-7 (24 mA: the Sol terminates DIO with 330R/680R)', mpn='SN74LS244N')
 part('U8', dip(14, 7.62), 241.30, YA, (19.0, 5.2), '74HCT20', 'read / write strobe decode', mpn='CD74HCT20E')
 part('U2', dip(28, 15.24), 110.49, YC, (36.0, 12.8), 'AS6C62256', 'SRAM bank 0, 0000-7FFF', mpn='AS6C62256-55PCN')

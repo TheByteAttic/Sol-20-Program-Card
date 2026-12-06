@@ -8,7 +8,7 @@ from matplotlib.backends.backend_pdf import PdfPages
 from design import NETS, PARTS, S100
 
 PIN2NET = {(r, p): n for n, cs in NETS.items() for (r, p) in cs}
-COPY = 'Copyright (C) 2026 by The Byte Attic B.V. All rights reserved.'
+COPY = 'Copyright (C) 2026 by The Byte Attic B.V.  Released under the MIT licence.'
 
 N244 = {1: '/1OE', 2: '1A1', 3: '2Y4', 4: '1A2', 5: '2Y3', 6: '1A3', 7: '2Y2', 8: '1A4', 9: '2Y1', 10: 'GND',
         11: '2A1', 12: '1Y4', 13: '2A2', 14: '1Y3', 15: '2A3', 16: '1Y2', 17: '2A4', 18: '1Y1', 19: '/2OE', 20: 'VCC'}
@@ -107,14 +107,17 @@ def main(out='schematic.pdf'):
                'BUSMODE low (R2, MCU in reset or loading): S-100 buffers off, bus strobes gated off,',
                'IA15 held low by R5 so the MCU sees bank 0.',
                '',
-               'Logic family: 74HCT and 74AHCT (TTL-level inputs from the 8080 bus; the pull resistors on BUSMODE and',
-               'the strobes need CMOS inputs).  U7 is 74LS244: the Sol terminates every DIO line with',
-               '330R to +5 V and 680R to ground, so a low needs about 14 mA.  U4-U6 stay HCT.',
+               'Logic family: 74HCT and 74AHCT (TTL-level inputs from the 8080 bus; the pull',
+               'resistors on BUSMODE and the strobes need CMOS inputs).  U7 is 74LS244: the Sol',
+               'terminates every DIO line with 330R to +5 V and 680R to ground, so a low needs',
+               'about 13 mA.  U4-U6 stay HCT.',
                '',
-               'C20 (470 pF, sheet 2) sits between WR at U8 pin 12 and GND: in the Sol the idle WR line',
-               'carried noise bursts that U8 took for write strobes.  Required.  U10: 74AHCT04 (74LS04, 74HC14 fail).']
+               'C20 (470 pF, sheet 2) sits between WR at U8 pin 12 and GND: in the Sol the idle',
+               'WR line carried noise bursts that U8 took for write strobes.  Required.',
+               'U10 must be a 74AHCT04: a 74LS04 and a 74HC14 were tried and fail.']
+        assert max(len(t) for t in txt) <= 88, 'note runs off the sheet'
         for k, t in enumerate(txt):
-            ax.text(28.0, 27.0 - k * 0.46, t, fontsize=7.2, family='monospace', va='top')
+            ax.text(27.7, 27.0 - k * 0.46, t, fontsize=7.2, family='monospace', va='top')
         pdf.savefig(fig); plt.close(fig)
         # ---------------- sheet 2: memories, MCU, power, misc
         fig = plt.figure(figsize=(16.54, 11.69))
@@ -130,11 +133,11 @@ def main(out='schematic.pdf'):
         y0 = 17.2
         draw_ic(ax, 'PS1', 2.6, y0, 2.4, [1], [3, 2], 'PS1  TSR 1-2450')
         draw_ic(ax, 'Q1', 10.0, y0, 1.6, [2], [3, 1], 'Q1  2N3904')
-        draw_ic(ax, 'JP1', 16.0, y0, 1.6, [1, 3], [2], 'JP1  RDY select')
+        draw_ic(ax, 'JP1', 15.6, y0, 2.4, [1, 3], [2], 'JP1  RDY select')
         draw_ic(ax, 'J2', 21.5, y0, 1.6, [1, 2, 3], [4, 5, 6], 'J2  FTDI (SSW-106 RA)')
-        draw_ic(ax, 'J3', 27.5, y0, 1.6, [1, 3, 5], [2, 4, 6], 'J3  ISP')
+        draw_ic(ax, 'J3', 27.3, y0, 2.4, [1, 3, 5], [2, 4, 6], 'J3  ISP')
         draw_ic(ax, 'JP2', 33.5, y0, 1.6, [1], [2], 'JP2  FTDI 5V')
-        draw_ic(ax, 'SW1', 37.5, y0, 1.4, [1, 2], [3, 4], 'SW1  RELOAD')
+        draw_ic(ax, 'SW1', 38.6, y0, 1.4, [1, 2], [3, 4], 'SW1  RELOAD')
         draw_ic(ax, 'X1', 33.5, y0 - 2.4, 2.4, [1, 7], [14, 8], 'X1  MXO45 16 MHz osc.')
         # two-terminal parts as a table
         rows = []

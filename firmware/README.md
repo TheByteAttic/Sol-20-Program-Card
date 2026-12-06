@@ -26,7 +26,7 @@ one pin), J2 for the USB-serial adapter and J3 for ISP.
 |---------|-------|
 | Core | MightyCore **2.1.3** (the version the first card was programmed with) |
 | Board | ATmega1284 |
-| Variant | 1284 or 1284P, to match the chip |
+| Variant | 1284 (tested) or 1284P, to match the chip |
 | Clock | External 16 MHz |
 | Pinout | Standard pinout |
 | Bootloader | Yes (UART0) |
@@ -50,7 +50,7 @@ LED2 (red) is wired to the HOLD line: it is on while the Sol is held.
 | PA0-PA7 | IA0-IA7, internal address bus |
 | PC0-PC6 | IA8-IA14 |
 | PC7 | /ECS, EEPROM chip and output enable |
-| PB0-PB7 | ID0-ID7, internal data bus (also the ISP pins on J3) |
+| PB0-PB7 | ID0-ID7, internal data bus (PB5, PB6 and PB7 are also MOSI, MISO and SCK on J3) |
 | PD0, PD1 | RXD, TXD on J2 |
 | PD2 | /RELOAD, the push-button |
 | PD3 | HOLD: Q1 pulls RDY low, LED2 |

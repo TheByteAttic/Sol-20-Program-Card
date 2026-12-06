@@ -26,10 +26,12 @@ HDR = 0x1FF0
 
 def parse(fn):
     """One program block: an optional 'EN aaaa' line, then 'aaaa: b b b ...' lines.  Bytes are one or two hex
-    digits separated by blanks; a '/' ends the data (anything after it is ignored).  Anything else on a data
-    line is an error, so a stray character cannot silently drop or add a byte."""
+    digits separated by blanks; a '/' ends the listing (the rest of that line is ignored, and a data line
+    after it is an error).  Anything else on a data line is an error, so a stray character cannot silently
+    drop or add a byte."""
     data = {}
     load = None
+    ended = False
     for n, line in enumerate(open(fn), 1):
         s = line.strip()
         m = re.match(r'EN\s+([0-9A-Fa-f]{1,4})\s*$', s, re.I)
@@ -42,6 +44,9 @@ def parse(fn):
             if s:
                 raise SystemExit(f'line {n}: not understood: {s[:40]!r}')
             continue
+        if ended:
+            raise SystemExit(f'line {n}: data after the "/" that ends the listing')
+        ended = '/' in m.group(2)
         a = int(m.group(1), 16)
         for i, tok in enumerate(m.group(2).split('/')[0].split()):
             if not re.fullmatch(r'[0-9A-Fa-f]{1,2}', tok):
@@ -76,6 +81,8 @@ def build(base, img, name):
     blk = bytearray(b'\xff' * BLOCK)
     blk[:len(img)] = img
     s = sum(img) & 0xFFFF
+    if len(name) > 6:
+        raise SystemExit(f'--name {name!r} is longer than 6 characters')
     nm = (name.upper().encode('ascii') + b'      ')[:6]
     blk[HDR:HDR + 16] = (b'SOL1' + base.to_bytes(2, 'little') + len(img).to_bytes(2, 'little') +
                          s.to_bytes(2, 'little') + nm)

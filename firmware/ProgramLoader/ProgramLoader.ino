@@ -1,15 +1,12 @@
 // ProgramLoader - firmware for the Sol-20 Program Card (S-100 48K SRAM + EEPROM program loader)
 // Copyright (c) 2026 by The Byte Attic B.V.
 //
-// Board:   ATmega1284P-PU or ATmega1284-PU (DIP-40), clocked by X1, a 16 MHz HCMOS oscillator
-//          (CTS MXO45, full-size 14-DIP can) driving XTAL1.  Arduino IDE with MightyCore:
-//          Tools > Board > MightyCore > ATmega1284, Variant 1284P or 1284 (must match the chip:
-//          signature 1E 97 05 / 1E 97 06), Pinout: Standard, Clock: External 16 MHz,
-//          Bootloader: Yes (UART0), BOD 2.7 V (default) or 4.3 V.  "Burn Bootloader" once over ISP (J3).
-// Fuses:   leave them as "Burn Bootloader" sets them.  MightyCore's "External 16 MHz" setting (lfuse 0xF7,
-//          meant for a crystal) also runs from the oscillator module driving XTAL1: that is how the first
-//          card was built and tested.  (lfuse 0xE0, "external clock", is the textbook setting for a driven
-//          XTAL1 and should work too, but it was not tried.)
+// Board:   ATmega1284-PU (the chip the first card runs on) or ATmega1284P-PU (should behave the same; not
+//          tested), DIP-40, clocked by X1, a 16 MHz HCMOS oscillator (CTS MXO45, full-size 14-DIP can)
+//          driving XTAL1.  Arduino IDE with MightyCore 2.1.3: Tools > Board > MightyCore > ATmega1284,
+//          Variant 1284 or 1284P (must match the chip: signature 1E 97 06 / 1E 97 05), Pinout: Standard,
+//          Clock: External 16 MHz, Bootloader: Yes (UART0), BOD 2.7 V (default) or 4.3 V.
+//          "Burn Bootloader" once over ISP (J3), and leave the fuses as that sets them.
 // Upload:  FTDI-style USB-serial adapter on J2 (bootloader), or ISP on J3.
 //
 // The program image is NOT in this firmware: it lives in the AT28C64B EEPROM (U12, socketed),
